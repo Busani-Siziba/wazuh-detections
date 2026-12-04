@@ -32,12 +32,12 @@ deployment. Step-by-step setup and the reasoning for each file are in the
 ## Placeholders to replace before use
 
 - `<your-user>`: your GitHub username, in `ci/Jenkinsfile.deploy` (twice) and `ci/Jenkinsfile.sigma` (twice).
-- `<SIGMA_RELEASE>` in `sigma/VERSION`: the SigmaHQ release tag you start from.
+- `sigma/VERSION` starts at `r2026-04-01`, so the first intake run offers `r2026-07-01` for review. Change it to the release your proof of concept used, if different.
 - `platform/`: fill it as described in `platform/README.md`.
 - `tools/sigma/convert.py` and `tools/sigma/requirements.txt`: your converter.
 
 ## Run the checks locally
 
-    docker run --rm -v "$PWD":/repo -w /repo python:3.12-slim python3 tools/check_rules.py
+    docker run --rm -v "$PWD":/repo -w /repo python:3.12.16-slim python3 tools/check_rules.py
     bash tools/ci_replay.sh                    # needs platform/VERSION
     KEEP=1 bash tools/ci_replay.sh             # leaves the test manager running for debugging

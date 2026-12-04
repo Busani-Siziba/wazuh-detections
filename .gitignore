@@ -22,3 +22,4 @@ sigma-target.txt
 sigma-candidates.txt
 sigma-approved.txt
 sigma-issue.txt
+platform/config/wazuh_indexer/internal_users.yml
